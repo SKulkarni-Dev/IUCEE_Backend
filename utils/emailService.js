@@ -61,7 +61,21 @@ const sendConfirmationEmail = async (fullName, email, areaOfInterest) => {
         `
     };
 
-    await transporter.sendMail(mailOptions);
+    try {
+    console.log("Checking SMTP connection...");
+    await transporter.verify();
+    console.log("✅ SMTP connection verified");
+
+    console.log("Sending email...");
+    const info = await transporter.sendMail(mailOptions);
+
+    console.log("✅ Email sent:", info.messageId);
+
+} catch (err) {
+    console.error("❌ SMTP Error:");
+    console.error(err);
+    throw err;
+}
 };
 
 module.exports = sendConfirmationEmail;
