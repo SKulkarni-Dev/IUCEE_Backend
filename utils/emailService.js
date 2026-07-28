@@ -10,7 +10,6 @@ apiInstance.setApiKey(
 const sendConfirmationEmail = async (fullName, email, areaOfInterest) => {
 
     const emailData = {
-
         sender: {
             name: "IUCEE Student Chapter",
             email: "kletechiucee26@gmail.com"
@@ -27,9 +26,9 @@ const sendConfirmationEmail = async (fullName, email, areaOfInterest) => {
 
         htmlContent: `
         <div style="font-family:Arial,sans-serif;padding:30px;background:#f5f5f5;">
-            <div style="max-width:600px;margin:auto;background:white;border-radius:10px;padding:30px;">
+            <div style="max-width:600px;margin:auto;background:#ffffff;border-radius:10px;padding:30px">
 
-                <h2 style="color:#2563eb;">
+                <h2 style="color:#2563eb">
                     Welcome to IUCEE Student Chapter!
                 </h2>
 
@@ -46,11 +45,21 @@ const sendConfirmationEmail = async (fullName, email, areaOfInterest) => {
 
                 <p><b>Name:</b> ${fullName}</p>
                 <p><b>Email:</b> ${email}</p>
-                <p><b>Area:</b> ${areaOfInterest}</p>
+                <p><b>Area of Interest:</b> ${areaOfInterest}</p>
+
+                <hr>
+
+                <p>
+                    We look forward to seeing you at our upcoming
+                    events, workshops and mentorship programs.
+                </p>
 
                 <br>
 
-                <p>Regards,<br><b>IUCEE Student Chapter</b></p>
+                <p>
+                    Regards,<br>
+                    <b>IUCEE Student Chapter</b>
+                </p>
 
             </div>
         </div>
@@ -58,7 +67,6 @@ const sendConfirmationEmail = async (fullName, email, areaOfInterest) => {
     };
 
     await apiInstance.sendTransacEmail(emailData);
-
 };
 
 module.exports = sendConfirmationEmail;
