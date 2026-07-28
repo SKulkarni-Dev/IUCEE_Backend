@@ -27,23 +27,18 @@ const registerUser = async (req, res) => {
             areaOfInterest
         });
 
-       await registration.save();
+        await registration.save();
+        await sendConfirmationEmail(
+            registration.fullName,
+            registration.email,
+            registration.areaOfInterest
+        );
 
-try {
-    await sendConfirmationEmail(
-        fullName,
-        email,
-        areaOfInterest
-    );
-    console.log("✅ Email sent successfully");
-} catch (err) {
-    console.error("❌ Email Error:", err);
-}
+        return res.status(201).json({
+            success: true,
+            message: "Registration Successful!"
+        });
 
-return res.status(201).json({
-    success: true,
-    message: "Registration Successful!"
-});
     } catch (error) {
         console.error(error);
 
