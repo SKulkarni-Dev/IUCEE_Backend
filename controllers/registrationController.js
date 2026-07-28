@@ -28,11 +28,11 @@ const registerUser = async (req, res) => {
         });
 
         await registration.save();
-        //await sendConfirmationEmail(
-        //    registration.fullName,
-        //    registration.email,
-        //    registration.areaOfInterest
-        //);
+        await sendConfirmationEmail(
+            registration.fullName,
+            registration.email,
+            registration.areaOfInterest
+        );
 
         return res.status(201).json({
             success: true,
