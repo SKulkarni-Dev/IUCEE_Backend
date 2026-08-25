@@ -11,21 +11,36 @@ async function sendMessageNotificationEmail({ recipientName, recipientEmail, sen
     {
       sender: {
         name: "IUCEE Messenger",
-        email: process.env.EMAIL_USER || "kletechiucee26@gmail.com"
+        email: process.env.FROM_EMAIL || "kletechiucee26@gmail.com"
       },
       to: [{ email: recipientEmail, name: recipientName }],
       subject: "You received a new IUCEE Messenger message",
-      htmlContent: `
-        <div style="font-family:Arial,sans-serif;padding:30px;background:#f5f5f5;">
-          <div style="max-width:600px;margin:auto;background:#fff;border-radius:10px;padding:30px;">
-            <h2 style="color:#2563eb;">New message</h2>
-            <p>Hi <b>${escapeHtml(recipientName)}</b>,</p>
-            <p><b>${escapeHtml(senderName)}</b> sent you a new message on IUCEE Messenger.</p>
-            <p>Log in to Messenger to read and reply to it.</p>
-            <p style="color:#777;font-size:12px;">For privacy, the message content is not included in this email.</p>
-          </div>
-        </div>
-      `
+    htmlContent: `
+  <div style="font-family:Arial,sans-serif;padding:30px;background:#f5f5f5;">
+    <div style="max-width:600px;margin:auto;background:#fff;border-radius:10px;padding:30px;">
+      <h2 style="color:#2563eb;">New IUCEE Messenger Message</h2>
+
+      <p>Hi <b>${escapeHtml(recipientName)}</b>,</p>
+
+      <p>
+        <b>${escapeHtml(senderName)}</b> sent you a new message
+        on IUCEE Messenger.
+      </p>
+
+      <p>
+        <a href="https://iuceesc-kletech.netlify.app/messenger.html"
+           style="display:inline-block;padding:12px 20px;background:#2563eb;
+                  color:#fff;text-decoration:none;border-radius:6px;">
+          Open Messenger
+        </a>
+      </p>
+
+      <p style="color:#777;font-size:12px;">
+        For privacy, the message content is not included in this email.
+      </p>
+    </div>
+  </div>
+`
     },
     {
       headers: {
