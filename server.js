@@ -7,7 +7,6 @@ require("dotenv").config();
 const registrationRoutes = require("./routes/registrationRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const eventRoutes = require("./routes/eventRoutes");
-const messengerRoutes = require("./routes/messengerRoutes");
 
 
 
@@ -37,7 +36,6 @@ app.use(express.json());
 app.use("/api", registrationRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/events", eventRoutes);
-app.use("/api/messenger", messengerRoutes);
 
 // ===============================
 // Connect Database
@@ -53,6 +51,7 @@ app.get("/", (req, res) => {
         message: "IUCEE Backend is Running 🚀"
     });
 });
+
 
 
 // ===============================
