@@ -4,11 +4,11 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+
 const registrationRoutes = require("./routes/registrationRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const eventRoutes = require("./routes/eventRoutes");
-
-
+const messengerRoutes = require("./routes/messengerRoutes");
 
 // ===============================
 // Import Database
@@ -23,19 +23,16 @@ const app = express();
 // ===============================
 // Middleware
 // ===============================
-const allowedOrigins = process.env.FRONTEND_ORIGIN
-    ? process.env.FRONTEND_ORIGIN.split(",").map(origin => origin.trim()).filter(Boolean)
-    : true;
-
-app.use(cors({
-    origin: allowedOrigins,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"]
-}));
+app.use(cors());
 app.use(express.json());
+
+// ===============================
+// API Routes
+// ===============================
 app.use("/api", registrationRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/events", eventRoutes);
+app.use("/api/messenger", messengerRoutes);
 
 // ===============================
 // Connect Database
@@ -51,8 +48,6 @@ app.get("/", (req, res) => {
         message: "IUCEE Backend is Running 🚀"
     });
 });
-
-
 
 // ===============================
 // Start Server
