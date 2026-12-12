@@ -96,7 +96,7 @@ app.post("/api/certificate-notification", async (req, res) => {
         }, { headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" }, timeout: 10000 });
         recent.push(now);
         certificateNoticeHits.set(ip, recent);
-        console.info("[certificate-notification] Brevo accepted email", { messageId: arguments[0]?.messageId || "accepted" });
+        console.info("[certificate-notification] Brevo accepted email.");
         return res.json({ success: true, message: "Details submitted." });
     } catch (error) {
         console.error("[certificate-notification] Brevo send failed:", { status: error.response?.status || null, data: error.response?.data || null, message: error.message });
