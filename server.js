@@ -62,6 +62,7 @@ const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => ({
 }[char]));
 
 app.post("/api/certificate-notification", async (req, res) => {
+    console.info("[certificate-notification] Request received", { origin: req.get("origin") || "none" });
     const allowedOrigin = "https://iucee-certificate-portal.onrender.com";
     if (req.get("origin") && req.get("origin") !== allowedOrigin) {
         return res.status(403).json({ success: false, message: "Origin not allowed." });
@@ -95,9 +96,10 @@ app.post("/api/certificate-notification", async (req, res) => {
         }, { headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" }, timeout: 10000 });
         recent.push(now);
         certificateNoticeHits.set(ip, recent);
+        console.info("[certificate-notification] Brevo accepted email", { messageId: arguments[0]?.messageId || "accepted" });
         return res.json({ success: true, message: "Details submitted." });
     } catch (error) {
-        console.error("Certificate notification email failed:", error.response?.data || error.message);
+        console.error("[certificate-notification] Brevo send failed:", { status: error.response?.status || null, data: error.response?.data || null, message: error.message });
         return res.status(502).json({ success: false, message: "Could not send the notification. Please try again." });
     }
 });
