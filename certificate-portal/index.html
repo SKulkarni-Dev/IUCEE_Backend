@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06172b"><title>IUCEE | Membership Certificate Portal</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--navy:#06172b;--lime:#b2e51c;--cyan:#39c7d6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 16px 46px;font-family:Inter,Segoe UI,Arial,sans-serif;color:#edf5fc;background:radial-gradient(ellipse at 50% -12%,#1b4568 0,transparent 45%),linear-gradient(145deg,#030b16,#071a30 58%,#061426)}
+main{width:min(1120px,100%);margin:auto}
+header{text-align:center;margin:0 auto 25px}
+.brand{display:inline-block;padding:12px 22px;border:1px solid #294862;border-radius:13px;background:#06172b;box-shadow:0 14px 35px #0005}
+.brand svg{display:block;width:min(350px,75vw);height:auto}
+.kicker{margin:15px 0 8px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(23px,4vw,34px);margin:0}
+.lead{margin:9px 0 0;color:#a8bbce;font-size:14px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.form{background:#f7fafc;color:#10283e;border:1px solid #d5e0e9;border-radius:15px;padding:24px;box-shadow:0 18px 48px #0005}
+.tag{font-size:10px;letter-spacing:2px;font-weight:900;color:#71910d;text-transform:uppercase}
+.form h2{margin:8px 0;font-size:21px}
+.form p{font-size:13px;line-height:1.55;color:#617386;margin:0 0 18px}
+label{display:block;font-size:12px;font-weight:800;margin:15px 0 7px}
+input{width:100%;padding:13px 12px;border:1px solid #c7d3de;border-radius:8px;background:#fff;color:#10283e;font-size:15px;outline:none}
+input:focus{border-color:#91c900;box-shadow:0 0 0 3px #b2e51c35}
+button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:8px;background:linear-gradient(100deg,#b2e51c,#91c90e);color:#08182a;font-weight:900;font-size:14px;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
+.note{font-size:11px!important;margin:13px 0 0!important}
+.preview{padding:10px;background:#07182b;border:1px solid #28445d;border-radius:13px;box-shadow:0 18px 48px #0006;overflow:auto}
+#certificate{display:block;width:100%;min-width:590px;height:auto;background:#fff}
+.status{min-height:18px;margin:10px 0 0;font-size:12px;color:#c8d6e3}
+@media(max-width:760px){body{padding:18px 11px 32px}.layout{grid-template-columns:1fr}.brand svg{width:min(280px,75vw)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg viewBox="0 0 620 150" role="img" aria-label="IUCEE Student Chapter">
+<text x="8" y="103" font-family="Arial,sans-serif" font-size="112" font-weight="900" fill="#fff" letter-spacing="-5">IUCEE</text>
+<path d="M160 26 C130 -8 115 26 145 61 C158 76 171 87 184 91 C181 64 176 43 160 26Z" fill="#b2e51c"/>
+<path d="M149 67 C159 52 171 40 186 28" stroke="#06172b" stroke-width="7" fill="none"/>
+<path d="M380 112 H425 L445 92 H482 M391 128 H445 L461 112 H504" stroke="#b2e51c" stroke-width="5" fill="none"/>
+<circle cx="482" cy="92" r="6" fill="#b2e51c"/><circle cx="504" cy="112" r="6" fill="#b2e51c"/>
+<text x="14" y="142" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="8" fill="#b2e51c">STUDENT CHAPTER</text>
+</svg>
+</div>
+<div class="kicker">KLE Technological University · Hubballi</div>
+<h1>Membership Certificate Portal</h1>
+<p class="lead">Enter your details, preview your certificate and download it as a PDF.</p>
+</header>
+<section class="layout">
+<form class="form" id="memberForm">
+<div class="tag">IUCEE student chapter</div><h2>Get your certificate</h2>
+<p>Enter your name and USN exactly as registered with the university.</p>
+<label for="fullName">Full name</label><input id="fullName" maxlength="70" autocomplete="name" placeholder="Enter your full name" required>
+<label for="usn">University seat number (USN)</label><input id="usn" maxlength="30" autocomplete="off" placeholder="Enter your USN" required>
+<button id="downloadBtn" type="submit">Download certificate PDF ↗</button>
+<p class="note">Your entries are used in this browser to create the PDF. They are not sent to a server or saved.</p>
+<div class="status" id="status" aria-live="polite"></div>
+</form>
+<div class="preview">
+<svg id="certificate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 990" role="img" aria-label="IUCEE membership certificate">
+<defs>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f4f8fa"/></linearGradient>
+<linearGradient id="band"><stop stop-color="#b2e51c"/><stop offset=".34" stop-color="#b2e51c"/><stop offset=".35" stop-color="#39c7d6"/><stop offset=".55" stop-color="#39c7d6"/><stop offset=".56" stop-color="#06172b"/></linearGradient>
+</defs>
+<rect width="1400" height="990" fill="#eef3f6"/>
+<rect x="38" y="30" width="1324" height="930" rx="12" fill="url(#paper)" stroke="#b9c8d3" stroke-width="2"/>
+<rect x="50" y="42" width="1300" height="906" rx="8" fill="none" stroke="#d8e2e9" stroke-width="1.5"/>
+<path d="M50 50H1350V240H50Z" fill="#06172b"/>
+<rect x="50" y="236" width="1300" height="6" fill="#b2e51c"/>
+<rect x="1180" y="236" width="170" height="6" fill="#39c7d6"/>
+<!-- Header wordmark -->
+<text x="95" y="148" font-family="Arial,sans-serif" font-size="104" font-weight="900" letter-spacing="-5" fill="#fff">IUCEE</text>
+<path d="M245 54 C218 22 202 48 224 76 C237 92 250 104 264 111 C260 87 258 68 245 54Z" fill="#b2e51c"/>
+<path d="M232 91 Q252 66 271 49" stroke="#06172b" stroke-width="6" fill="none"/>
+<text x="100" y="194" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="6" fill="#b2e51c">STUDENT CHAPTER</text>
+<text x="1310" y="94" text-anchor="end" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#b2e51c">MEMBERSHIP</text>
+<text x="1310" y="135" text-anchor="end" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#fff">CERTIFICATE</text>
+<path d="M1040 158H1310" stroke="#3a5b75" stroke-width="2"/>
+<text x="1310" y="185" text-anchor="end" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#d6e2ec">KLE TECHNOLOGICAL UNIVERSITY · HUBBALLI</text>
+<!-- Decorative circuit paths -->
+<g fill="none" stroke-width="3" opacity=".82">
+<path d="M1080 330H1160L1200 290H1300" stroke="#b5d86a"/><path d="M1120 405H1190L1230 365H1310" stroke="#70c9d3"/>
+<path d="M1070 485H1150L1190 445H1300" stroke="#b5d86a"/><path d="M1110 565H1190L1230 525H1310" stroke="#70c9d3"/>
+<path d="M1150 645H1200L1240 605H1310" stroke="#b5d86a"/>
+</g>
+<g fill="#b2e51c" stroke="#fff" stroke-width="2"><circle cx="1080" cy="330" r="6"/><circle cx="1300" cy="290" r="6"/><circle cx="1120" cy="405" r="6"/><circle cx="1310" cy="365" r="6"/><circle cx="1070" cy="485" r="6"/><circle cx="1300" cy="445" r="6"/><circle cx="1110" cy="565" r="6"/><circle cx="1310" cy="525" r="6"/></g>
+<!-- Main content -->
+<text x="700" y="345" text-anchor="middle" font-family="Georgia,serif" font-size="48" font-weight="bold" fill="#10283e">CERTIFICATE OF MEMBERSHIP</text>
+<rect x="655" y="370" width="90" height="6" rx="3" fill="#b2e51c"/>
+<text x="700" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#53697d">This is to certify that</text>
+<text id="memberName" x="700" y="525" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-weight="bold" fill="#06172b">MEMBER FULL NAME</text>
+<text x="575" y="590" text-anchor="end" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#53697d">USN</text>
+<text id="memberUsn" x="610" y="590" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#10283e">YOUR UNIVERSITY SEAT NUMBER</text>
+<path d="M240 630H1160" stroke="#d8e2e9" stroke-width="2"/>
+<text x="700" y="690" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#53697d">is a member of the IUCEE Student Chapter at KLE Technological University.</text>
+<text x="700" y="728" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#53697d">The student has actively participated in club activities and performed well.</text>
+<text x="700" y="900" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#71869a">LEARN · CONNECT · INNOVATE</text>
+</svg>
+</div>
+</section>
+</main>
+<script>
+const nameInput=document.getElementById('fullName'),usnInput=document.getElementById('usn');
+const nameNode=document.getElementById('memberName'),usnNode=document.getElementById('memberUsn');
+const statusNode=document.getElementById('status'),button=document.getElementById('downloadBtn');
+function fitText(node,value,maxWidth,startSize,minSize){
+ let size=startSize;node.textContent=value;node.setAttribute('font-size',size);
+ while(node.getComputedTextLength()>maxWidth&&size>minSize){size-=1;node.setAttribute('font-size',size);}
+}
+function update(){fitText(nameNode,nameInput.value.trim()||'MEMBER FULL NAME',950,42,24);fitText(usnNode,usnInput.value.trim().toUpperCase()||'YOUR UNIVERSITY SEAT NUMBER',600,20,13);}
+nameInput.addEventListener('input',update);usnInput.addEventListener('input',update);
+document.getElementById('memberForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!nameInput.value.trim()||!usnInput.value.trim()){statusNode.textContent='Please enter both your full name and USN.';return;}
+ if(!window.html2canvas||!window.jspdf){statusNode.textContent='PDF tools did not load. Check your internet connection and refresh.';return;}
+ button.disabled=true;button.textContent='Creating certificate…';statusNode.textContent='Preparing your PDF…';
+ try{
+  update();const svg=document.getElementById('certificate');
+  const clone=svg.cloneNode(true);clone.setAttribute('width','2800');clone.setAttribute('height','1980');
+  const xml=new XMLSerializer().serializeToString(clone);
+  const blob=new Blob([xml],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);
+  const image=new Image();image.src=url;await image.decode();
+  const canvas=document.createElement('canvas');canvas.width=2800;canvas.height=1980;
+  const context=canvas.getContext('2d');context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,2800,1980);
+  URL.revokeObjectURL(url);
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+  pdf.addImage(canvas.toDataURL('image/jpeg',.98),'JPEG',0,0,297,210,undefined,'FAST');
+  const safe=(nameInput.value.trim()+'_'+usnInput.value.trim()).replace(/[^a-z0-9_-]+/gi,'_');
+  pdf.save('IUCEE_Membership_Certificate_'+safe+'.pdf');statusNode.textContent='Certificate downloaded successfully.';
+ }catch(err){console.error(err);statusNode.textContent='Could not create PDF. Refresh and try again.';}
+ finally{button.disabled=false;button.textContent='Download certificate PDF ↗';}
+});
+update();
+</script>
+</body></html>
