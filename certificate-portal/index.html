@@ -57,7 +57,7 @@ button:disabled{opacity:.65;cursor:wait}
 <label for="fullName">Full name</label><input id="fullName" maxlength="70" autocomplete="name" placeholder="Enter your full name" required>
 <label for="usn">University seat number (USN)</label><input id="usn" maxlength="30" autocomplete="off" placeholder="Enter your USN" required>
 <button id="downloadBtn" type="submit">Download certificate PDF ↗</button>
-<p class="note">Your entries are used in this browser to create the PDF. They are not sent to a server or saved.</p>
+<p class="note">Your name and USN will be emailed to the IUCEE certificate coordinator for verification.</p>
 <div class="status" id="status" aria-live="polite"></div>
 </form>
 <div class="preview">
@@ -117,9 +117,9 @@ document.getElementById('memberForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!nameInput.value.trim()||!usnInput.value.trim()){statusNode.textContent='Please enter both your full name and USN.';return;}
  if(!window.html2canvas||!window.jspdf){statusNode.textContent='PDF tools did not load. Check your internet connection and refresh.';return;}
- button.disabled=true;button.textContent='Creating certificate…';statusNode.textContent='Preparing your PDF…';
+ button.disabled=true;button.textContent='Submitting details…';statusNode.textContent='Sending your details securely…';
  try{
-  update();const svg=document.getElementById('certificate');
+  const response=await fetch('https://iucee-backend.onrender.com/api/certificate-notification',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName:nameInput.value.trim(),usn:usnInput.value.trim()})});\n  const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Could not submit details.');\n  button.textContent='Creating certificate…';statusNode.textContent='Details emailed. Preparing your PDF…';\n  update();const svg=document.getElementById('certificate');
   const clone=svg.cloneNode(true);clone.setAttribute('width','2800');clone.setAttribute('height','1980');
   const xml=new XMLSerializer().serializeToString(clone);
   const blob=new Blob([xml],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);
@@ -130,7 +130,7 @@ document.getElementById('memberForm').addEventListener('submit',async e=>{
   const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
   pdf.addImage(canvas.toDataURL('image/jpeg',.98),'JPEG',0,0,297,210,undefined,'FAST');
   const safe=(nameInput.value.trim()+'_'+usnInput.value.trim()).replace(/[^a-z0-9_-]+/gi,'_');
-  pdf.save('IUCEE_Membership_Certificate_'+safe+'.pdf');statusNode.textContent='Certificate downloaded successfully.';
+  pdf.save('IUCEE_Membership_Certificate_'+safe+'.pdf');statusNode.textContent='Details emailed successfully. Certificate downloaded.';
  }catch(err){console.error(err);statusNode.textContent='Could not create PDF. Refresh and try again.';}
  finally{button.disabled=false;button.textContent='Download certificate PDF ↗';}
 });
