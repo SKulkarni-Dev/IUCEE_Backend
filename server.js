@@ -101,7 +101,8 @@ app.post("/api/certificate-notification", async (req, res) => {
         return res.status(502).json({ success: false, message: "Could not send the notification. Please try again." });
     }
 });
-\nconst PORT = process.env.PORT || 5000;
+
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
