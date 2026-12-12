@@ -73,7 +73,7 @@ app.post("/api/certificate-notification", async (req, res) => {
 
     const fullName = typeof req.body.fullName === "string" ? req.body.fullName.trim() : "";
     const usn = typeof req.body.usn === "string" ? req.body.usn.trim().toUpperCase() : "";
-    if (fullName.length < 2 || fullName.length > 70 || !/^[\\p{L}\\p{M} .'-]+$/u.test(fullName)) {
+    if (fullName.length < 2 || fullName.length > 70 || !/^[\p{L}\p{M} .'-]+$/u.test(fullName)) {
         return res.status(400).json({ success: false, message: "Enter a valid full name." });
     }
     if (usn.length < 3 || usn.length > 30 || !/^[A-Z0-9-]+$/.test(usn)) {
