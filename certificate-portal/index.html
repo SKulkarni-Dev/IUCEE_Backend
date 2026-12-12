@@ -134,7 +134,7 @@ document.getElementById('memberForm').addEventListener('submit',async e=>{
   pdf.addImage(canvas.toDataURL('image/jpeg',.98),'JPEG',0,0,297,210,undefined,'FAST');
   const safe=(nameInput.value.trim()+'_'+usnInput.value.trim()).replace(/[^a-z0-9_-]+/gi,'_');
   pdf.save('IUCEE_Membership_Certificate_'+safe+'.pdf');statusNode.textContent='Details emailed successfully. Certificate downloaded.';
- }catch(err){console.error(err);statusNode.textContent='Could not create PDF. Refresh and try again.';}
+ }catch(err){console.error("[certificate portal] Submission/PDF error:",err);statusNode.textContent=err.message||"Something went wrong. Please try again."; }
  finally{button.disabled=false;button.textContent='Download certificate PDF ↗';}
 });
 update();
